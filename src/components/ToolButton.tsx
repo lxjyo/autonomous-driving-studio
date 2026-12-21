@@ -3,7 +3,7 @@ export type IName = 'select' | 'move' | 'rotate' | 'scale' | 'delete'
 type IToolButtonProps = {
   name: IName
   active: boolean
-  disabled: boolean
+  disabled?: boolean
   onClick: () => void
 }
 

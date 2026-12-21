@@ -4,11 +4,10 @@ import { useState } from "react";
 type ToolbarProps = {
   className?: string;
   title?: string;
-  activeTool: IName;
 };
 
 type Tool = {
-  id: string;
+  id: IName;
   name: IName;
   active?: boolean;
 };
@@ -38,7 +37,7 @@ export default function Toolbar({
           name={tool.name}
           active={activeTool === tool.id}
           disabled={false}
-          onClick={() => handleToolClick(tool.id as IName)}
+          onClick={() => handleToolClick(tool.id)}
         />
       ))}
     </div>
