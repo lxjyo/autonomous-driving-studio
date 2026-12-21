@@ -1,10 +1,11 @@
-
+import type { IName } from './ToolButton'
 type ViewportProps = {
-    className?: string
+    className?: string,
+    activeTool: IName
 }
 
-export default function Viewport(props: ViewportProps) {
-    return <div className={props.className}>
-        <h3>Viewport</h3>
+export default function Viewport({ className, activeTool }: ViewportProps) {
+    return <div className={className}>
+        <h3>Viewport {activeTool}</h3>
     </div>
 }

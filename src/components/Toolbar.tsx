@@ -1,9 +1,10 @@
 import ToolButton, { type IName } from "./ToolButton";
-import { useState } from "react";
 
 type ToolbarProps = {
   className?: string;
   title?: string;
+  activeTool: IName;
+  onUpdateTool?: (toolId: IName) => void;
 };
 
 type Tool = {
@@ -23,11 +24,9 @@ const tools: Tool[] = [
 export default function Toolbar({
   className,
   title = "Annotation Toolbar",
+  activeTool,
+  onUpdateTool,
 }: ToolbarProps) {
-  const [activeTool, setActiveTool] = useState<IName>("select");
-  const handleToolClick = (toolId: IName) => {
-    setActiveTool(toolId);
-  };
   return (
     <div className={className}>
       <h3>{title}</h3>
@@ -37,7 +36,7 @@ export default function Toolbar({
           name={tool.name}
           active={activeTool === tool.id}
           disabled={false}
-          onClick={() => handleToolClick(tool.id)}
+          onClick={() => onUpdateTool?.(tool.id)}
         />
       ))}
     </div>
